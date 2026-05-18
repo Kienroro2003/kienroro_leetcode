@@ -56,23 +56,24 @@ public class SquaresOfASortedArray {
     class Solution {
         public int[] sortedSquares(int[] nums) {
             int n = nums.length;
-            int[] ans = new int[n];
+            int[] result = new int[n];
             int left = 0;
             int right = n - 1;
-            int write = n - 1;
 
-            while (left <= right) {
-                if (Math.abs(nums[left]) > Math.abs(nums[right])) {
-                    ans[write] = nums[left] * nums[left];
+            for (int i = n - 1; i >= 0; i--) {
+                int leftSquare = nums[left] * nums[left];
+                int rightSquare = nums[right] * nums[right];
+
+                if (leftSquare > rightSquare) {
+                    result[i] = leftSquare;
                     left++;
                 } else {
-                    ans[write] = nums[right] * nums[right];
+                    result[i] = rightSquare;
                     right--;
                 }
-                write--;
             }
 
-            return ans;
+            return result;
         }
     }
     // leetcode submit region end(Prohibit modification and deletion)
