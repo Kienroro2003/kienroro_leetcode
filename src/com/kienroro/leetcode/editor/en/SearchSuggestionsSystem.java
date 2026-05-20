@@ -31,6 +31,8 @@
 package com.kienroro.leetcode.editor.en;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 public class SearchSuggestionsSystem {
@@ -155,6 +157,51 @@ public class SearchSuggestionsSystem {
         System.out.println("Pass:");
         System.out.println("  " + pass5);
 
+        String[] products6 = { "app", "apple", "apricot" };
+        String[] originalProducts6 = products6.clone();
+        String searchWord6 = "azp";
+        List<List<String>> actual6 = solution.suggestedProducts(products6, searchWord6);
+        List<List<String>> expected6 = java.util.Arrays.asList(
+                java.util.Arrays.asList("app", "apple", "apricot"),
+                java.util.Arrays.asList(),
+                java.util.Arrays.asList());
+        boolean pass6 = java.util.Objects.equals(actual6, expected6);
+        total++;
+        if (pass6)
+            passed++;
+        System.out.println("=== CASE 6 ===");
+        System.out.println("Input:");
+        System.out.println("  products=" + java.util.Arrays.toString(originalProducts6));
+        System.out.println("  searchWord=\"" + searchWord6 + "\"");
+        System.out.println("Actual:");
+        System.out.println("  " + actual6);
+        System.out.println("Expected:");
+        System.out.println("  " + expected6);
+        System.out.println("Pass:");
+        System.out.println("  " + pass6);
+
+        String[] products7 = { "xray", "yak" };
+        String[] originalProducts7 = products7.clone();
+        String searchWord7 = "zx";
+        List<List<String>> actual7 = solution.suggestedProducts(products7, searchWord7);
+        List<List<String>> expected7 = java.util.Arrays.asList(
+                java.util.Arrays.asList(),
+                java.util.Arrays.asList());
+        boolean pass7 = java.util.Objects.equals(actual7, expected7);
+        total++;
+        if (pass7)
+            passed++;
+        System.out.println("=== CASE 7 ===");
+        System.out.println("Input:");
+        System.out.println("  products=" + java.util.Arrays.toString(originalProducts7));
+        System.out.println("  searchWord=\"" + searchWord7 + "\"");
+        System.out.println("Actual:");
+        System.out.println("  " + actual7);
+        System.out.println("Expected:");
+        System.out.println("  " + expected7);
+        System.out.println("Pass:");
+        System.out.println("  " + pass7);
+
         System.out.println("SUMMARY -> passed: " + passed + "/" + total + ", failed: " + (total - passed));
     }
 
@@ -163,6 +210,7 @@ public class SearchSuggestionsSystem {
         class TrieNode {
             TrieNode[] children = new TrieNode[26];
             boolean isEndOfWord;
+            List<String> suggestedWords = new ArrayList<>(3);
         }
 
         private TrieNode root;
@@ -175,56 +223,33 @@ public class SearchSuggestionsSystem {
                     node.children[index] = new TrieNode();
                 }
                 node = node.children[index];
+                if (node.suggestedWords.size() < 3) {
+                    node.suggestedWords.add(word);
+                }
             }
             node.isEndOfWord = true;
         }
 
-        private List<String> getAllWordsFromPrefix(String prefix) {
-            TrieNode curr = this.root;
-            List<String> result = new ArrayList<>();
-            StringBuilder word = new StringBuilder();
-            for (char c : prefix.toCharArray()) {
-                int index = c - 'a';
-                if (curr.children[index] == null) {
-                    return new ArrayList<>();
-                }
-                curr = curr.children[index];
-                word.append(c);
-            }
-            getAllWordsFromPrefix(curr, word, result);
-            return result;
-        }
-
-        private void getAllWordsFromPrefix(TrieNode curr, StringBuilder word, List<String> result) {
-            if (curr == null || result.size() == 3) {
-                return;
-            }
-            if (curr.isEndOfWord) {
-                result.add(word.toString());
-            }
-
-            for (int i = 0; i < 26; i++) {
-                getAllWordsFromPrefix(curr.children[i], word.append((char) ('a' + i)), result);
-                word.deleteCharAt(word.length() - 1);
-            }
-
-        }
-
         public List<List<String>> suggestedProducts(String[] products, String searchWord) {
-            this.root = new TrieNode();
+            TrieNode curr = this.root = new TrieNode();
             List<List<String>> result = new ArrayList<>();
-            StringBuilder prefixBuilder = new StringBuilder();
+            Arrays.sort(products);
             for (String product : products) {
                 insert(product);
             }
-            for (char c : searchWord.toCharArray()) {
-                prefixBuilder.append(c);
-                List<String> suggestedWords = getAllWordsFromPrefix(prefixBuilder.toString());
-                result.add(suggestedWords);
+            for (int i = 0; i < searchWord.length(); i++) {
+                int index = searchWord.charAt(i) - 'a';
+                if (curr.children[index] == null) {
+                    result.addAll(Collections.nCopies(searchWord.length() - i, Collections.emptyList()));
+                    break;
+                }
+                result.add(curr.children[index].suggestedWords);
+                curr = curr.children[index];
             }
             return result;
 
         }
+
     }
     // leetcode submit region end(Prohibit modification and deletion)
 }
