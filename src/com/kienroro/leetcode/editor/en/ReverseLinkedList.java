@@ -106,20 +106,17 @@ public class ReverseLinkedList {
      */
     class Solution {
         public ListNode reverseList(ListNode head) {
-            if (head == null) {
-                return null;
-            }
             ListNode prev = null;
-            ListNode curr = head;
-            while (curr != null && curr.next != null) {
-                ListNode temp = curr.next;
-                curr.next = prev;
-                prev = curr;
-                curr = temp;
-            }
-            curr.next = prev;
-            return curr;
+            ListNode current = head;
 
+            while (current != null) {
+                ListNode nextTemp = current.next; // Store the next node
+                current.next = prev; // Reverse the current node's pointer
+                prev = current; // Move prev to the current node
+                current = nextTemp; // Move to the next node
+            }
+
+            return prev; // At the end, prev will be the new head of the reversed list
         }
     }
     // leetcode submit region end(Prohibit modification and deletion)
