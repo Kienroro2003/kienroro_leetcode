@@ -41,13 +41,14 @@ public class BestTimeToBuyAndSellStock {
     class Solution {
         public int maxProfit(int[] prices) {
             int minPrice = prices[0];
-            int maxProfit = 0;
-            for (int i = 1; i < prices.length; i++) {
-                maxProfit = Math.max(maxProfit, prices[i] - minPrice);
+            int maxProfit = Integer.MIN_VALUE;
+            int n = prices.length;
+            for (int i = 1; i < n; i++) {
+                int profit = prices[i] - minPrice;
+                maxProfit = Math.max(maxProfit, profit);
                 minPrice = Math.min(minPrice, prices[i]);
             }
-            return maxProfit;
-
+            return maxProfit < 0 ? 0 : maxProfit;
         }
     }
     // leetcode submit region end(Prohibit modification and deletion)
