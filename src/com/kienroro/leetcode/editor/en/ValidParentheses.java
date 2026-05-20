@@ -45,6 +45,8 @@ package com.kienroro.leetcode.editor.en;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.HashMap;
+import java.util.Map;
 
 public class ValidParentheses {
     public static void main(String[] args) {
@@ -90,21 +92,23 @@ public class ValidParentheses {
     // leetcode submit region begin(Prohibit modification and deletion)
     class Solution {
         public boolean isValid(String s) {
-            Deque<Character> expectedClosings = new ArrayDeque<>();
-
+            Deque<Character> stack = new ArrayDeque<>();
+            Map<Character, Character> multiParentheses = Map.of('[', ']', '{', '}', '(', ')');
             for (char c : s.toCharArray()) {
-                if (c == '(') {
-                    expectedClosings.push(')');
-                } else if (c == '[') {
-                    expectedClosings.push(']');
-                } else if (c == '{') {
-                    expectedClosings.push('}');
-                } else if (expectedClosings.isEmpty() || expectedClosings.pop() != c) {
+                if (multiParentheses.containsKey(c)) {
+                    stack.push(c);
+                    continue;
+                }
+                if (stack.isEmpty()) {
                     return false;
                 }
-            }
+                if (multiParentheses.get(stack.pop()) != c) {
+                    return false;
+                }
 
-            return expectedClosings.isEmpty();
+            }
+            return stack.isEmpty();
+
         }
     }
     // leetcode submit region end(Prohibit modification and deletion)
