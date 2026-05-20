@@ -122,23 +122,6 @@ public class IndexPairsOfAString {
             curr.isWord = true;
         }
 
-        public int[] find(String text, int i) {
-            TrieNode curr = this.root;
-            int j = i;
-            int[] ans = new int[2];
-            ans[0] = i;
-            while (!curr.isWord && j < text.length()) {
-                char c = text.charAt(j);
-                if (curr.children[c - 'a'] == null) {
-                    return null;
-                }
-                curr = curr.children[c - 'a'];
-                j++;
-            }
-            ans[1] = j - 1;
-            return ans;
-        }
-
         public void dfs(TrieNode curr, String text, int left, int right, List<int[]> result) {
             if (right == text.length()) {
                 return;
@@ -162,11 +145,6 @@ public class IndexPairsOfAString {
             }
             List<int[]> ans = new ArrayList<>();
             for (int i = 0; i < text.length(); i++) {
-                // int[] subIndex = find(text, i);
-                // if (subIndex == null) {
-                // continue;
-                // }
-                // ans.add(subIndex);
                 dfs(root, text, i, i, ans);
             }
             return ans.toArray(new int[ans.size()][]);
