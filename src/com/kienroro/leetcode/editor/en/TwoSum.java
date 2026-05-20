@@ -68,15 +68,16 @@ public class TwoSum {
     class Solution {
         public int[] twoSum(int[] nums, int target) {
             Map<Integer, Integer> map = new HashMap<>();
-            for (int i = 0; i < nums.length; i++) {
-                int numNeed = target - nums[i];
-                if (map.containsKey(numNeed)) {
-                    return new int[] { map.get(numNeed), i };
-                } else {
-                    map.put(nums[i], i);
+            int n = nums.length;
+            for (int i = 0; i < n; i++) {
+                int num = nums[i];
+                map.putIfAbsent(num, i);
+                if (map.containsKey(target - num) && map.get(target - num) != i) {
+                    return new int[] { map.get(target - num), i };
                 }
             }
-            return null;
+
+            return new int[0];
         }
     }
     // leetcode submit region end(Prohibit modification and deletion)
