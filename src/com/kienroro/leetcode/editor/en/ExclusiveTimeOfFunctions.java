@@ -174,27 +174,22 @@ public class ExclusiveTimeOfFunctions {
         }
 
         public int[] exclusiveTime(int n, List<String> logs) {
-            int[] ans = new int[n];
+            int[] result = new int[n];
             Deque<Log> stack = new ArrayDeque<>();
-            for (String log : logs) {
-                Log logObj = new Log(log);
-                if (stack.isEmpty()) {
-                    stack.push(logObj);
-                    continue;
-                }
-                Log top = stack.peek();
-                if (logObj.isStart) {
-                    ans[top.id] += logObj.timestamp - top.timestamp;
-                    stack.push(logObj);
+            for (String logStr : logs) {
+                Log log = new Log(logStr);
+                if (log.isStart) {
+                    stack.push(log);
                 } else {
-                    ans[top.id] += logObj.timestamp - top.timestamp + 1;
-                    stack.pop();
+                    Log startLog = stack.pop();
+                    int duration = log.timestamp - startLog.timestamp + 1;
+                    result[startLog.id] += duration;
                     if (!stack.isEmpty()) {
-                        stack.peek().timestamp = logObj.timestamp + 1;
+                        result[stack.peek().id] -= duration;
                     }
                 }
             }
-            return ans;
+            return result;
         }
     }
     // leetcode submit region end(Prohibit modification and deletion)
