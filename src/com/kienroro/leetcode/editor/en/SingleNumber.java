@@ -28,8 +28,7 @@
 
 package com.kienroro.leetcode.editor.en;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.Arrays;
 
 public class SingleNumber {
     public static void main(String[] args) {
@@ -43,11 +42,7 @@ public class SingleNumber {
     // leetcode submit region begin(Prohibit modification and deletion)
     class Solution {
         public int singleNumber(int[] nums) {
-            int ans = 0;
-            for (int num : nums) {
-                ans ^= num;
-            }
-            return ans;
+            return Arrays.stream(nums).reduce(0, (a, b) -> a ^ b);
         }
     }
     // leetcode submit region end(Prohibit modification and deletion)
