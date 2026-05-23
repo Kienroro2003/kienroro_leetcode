@@ -32,6 +32,9 @@
 
 package com.kienroro.leetcode.editor.en;
 
+import java.util.Arrays;
+import java.util.stream.IntStream;
+
 public class RotateFunction {
     public static void main(String[] args) {
         RotateFunction outer = new RotateFunction();
@@ -172,18 +175,12 @@ public class RotateFunction {
     // leetcode submit region begin(Prohibit modification and deletion)
     class Solution {
         public int maxRotateFunction(int[] nums) {
+            int sum = Arrays.stream(nums).sum();
             int n = nums.length;
-            int sum = 0;
-            for (int num : nums) {
-                sum += num;
-            }
-            int k = 0;
-            for (int i = 0; i < n; i++) {
-                k += i * nums[i];
-            }
+            int k = IntStream.range(0, n).map(i -> i * nums[i]).sum();
             int ans = k;
             for (int i = 1; i < n; i++) {
-                k = k - ((n - 1) * nums[n - i]) + (sum - nums[n - i]);
+                k = k - ((n - 1) * nums[n - i]) + sum - nums[n - i];
                 ans = Math.max(ans, k);
             }
             return ans;
