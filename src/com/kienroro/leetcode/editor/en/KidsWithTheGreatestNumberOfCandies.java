@@ -155,11 +155,10 @@ public class KidsWithTheGreatestNumberOfCandies {
         public List<Boolean> kidsWithCandies(int[] candies, int extraCandies) {
             List<Boolean> result = new java.util.ArrayList<>();
             int max = Arrays.stream(candies).max().orElse(0);
-            for (int candy : candies) {
-                result.add(candy + extraCandies >= max);
+            for (int candie : candies) {
+                result.add(candie + extraCandies >= max);
             }
             return result;
-
         }
     }
     // leetcode submit region end(Prohibit modification and deletion)
