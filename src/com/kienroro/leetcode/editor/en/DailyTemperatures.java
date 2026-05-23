@@ -22,6 +22,7 @@
 
 package com.kienroro.leetcode.editor.en;
 
+import java.util.ArrayDeque;
 import java.util.Deque;
 
 public class DailyTemperatures {
@@ -119,37 +120,33 @@ public class DailyTemperatures {
     // leetcode submit region begin(Prohibit modification and deletion)
     class Solution {
         public int[] dailyTemperatures(int[] temperatures) {
-            Deque<Integer> stack = new java.util.ArrayDeque<>();
-            int[] result = new int[temperatures.length];
             int n = temperatures.length;
-            result[n - 1] = 0;
+            int answer[] = new int[n];
+            answer[n - 1] = 0;
+            Deque<Integer> stack = new ArrayDeque<>();
             stack.push(n - 1);
             for (int i = n - 2; i >= 0; i--) {
-                int index = stack.peek();
-                int top = temperatures[index];
                 int current = temperatures[i];
-                if (top > current) {
-                    result[i]++;
-                } else {
+                int top = temperatures[stack.peek()];
+                if (current >= top) {
                     int days = 1;
-                    stack.pop();
-                    while (current >= top && !stack.isEmpty()) {
-                        days += result[index];
-                        index = stack.pop();
-                        top = temperatures[index];
-                    }
-                    if (current < top) {
-                        stack.push(index);
+                    while (!stack.isEmpty() && current >= top) {
+                        days += answer[stack.pop()];
+                        if (!stack.isEmpty()) {
+                            top = temperatures[stack.peek()];
+                        }
                     }
                     if (stack.isEmpty()) {
-                        result[i] = 0;
+                        answer[i] = 0;
                     } else {
-                        result[i] = days;
+                        answer[i] = days;
                     }
+                } else {
+                    answer[i] = 1;
                 }
                 stack.push(i);
             }
-            return result;
+            return answer;
         }
     }
     // leetcode submit region end(Prohibit modification and deletion)
