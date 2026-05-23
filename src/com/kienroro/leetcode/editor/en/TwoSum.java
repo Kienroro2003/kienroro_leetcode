@@ -72,11 +72,12 @@ public class TwoSum {
         int[] expected1 = { 0, 1 };
         boolean pass1 = actual1.length == 2
                 && ((actual1[0] == expected1[0] && actual1[1] == expected1[1])
-                || (actual1[0] == expected1[1] && actual1[1] == expected1[0]))
+                        || (actual1[0] == expected1[1] && actual1[1] == expected1[0]))
                 && nums1[actual1[0]] + nums1[actual1[1]] == target1
                 && actual1[0] != actual1[1];
         total++;
-        if (pass1) passed++;
+        if (pass1)
+            passed++;
         System.out.println("=== CASE 1 ===");
         System.out.println("Input:");
         System.out.println("  nums=" + Arrays.toString(nums1));
@@ -94,11 +95,12 @@ public class TwoSum {
         int[] expected2 = { 1, 2 };
         boolean pass2 = actual2.length == 2
                 && ((actual2[0] == expected2[0] && actual2[1] == expected2[1])
-                || (actual2[0] == expected2[1] && actual2[1] == expected2[0]))
+                        || (actual2[0] == expected2[1] && actual2[1] == expected2[0]))
                 && nums2[actual2[0]] + nums2[actual2[1]] == target2
                 && actual2[0] != actual2[1];
         total++;
-        if (pass2) passed++;
+        if (pass2)
+            passed++;
         System.out.println("=== CASE 2 ===");
         System.out.println("Input:");
         System.out.println("  nums=" + Arrays.toString(nums2));
@@ -116,11 +118,12 @@ public class TwoSum {
         int[] expected3 = { 0, 1 };
         boolean pass3 = actual3.length == 2
                 && ((actual3[0] == expected3[0] && actual3[1] == expected3[1])
-                || (actual3[0] == expected3[1] && actual3[1] == expected3[0]))
+                        || (actual3[0] == expected3[1] && actual3[1] == expected3[0]))
                 && nums3[actual3[0]] + nums3[actual3[1]] == target3
                 && actual3[0] != actual3[1];
         total++;
-        if (pass3) passed++;
+        if (pass3)
+            passed++;
         System.out.println("=== CASE 3 ===");
         System.out.println("Input:");
         System.out.println("  nums=" + Arrays.toString(nums3));
@@ -138,11 +141,12 @@ public class TwoSum {
         int[] expected4 = { 0, 2 };
         boolean pass4 = actual4.length == 2
                 && ((actual4[0] == expected4[0] && actual4[1] == expected4[1])
-                || (actual4[0] == expected4[1] && actual4[1] == expected4[0]))
+                        || (actual4[0] == expected4[1] && actual4[1] == expected4[0]))
                 && nums4[actual4[0]] + nums4[actual4[1]] == target4
                 && actual4[0] != actual4[1];
         total++;
-        if (pass4) passed++;
+        if (pass4)
+            passed++;
         System.out.println("=== CASE 4 ===");
         System.out.println("Input:");
         System.out.println("  nums=" + Arrays.toString(nums4));
@@ -160,11 +164,12 @@ public class TwoSum {
         int[] expected5 = { 0, 3 };
         boolean pass5 = actual5.length == 2
                 && ((actual5[0] == expected5[0] && actual5[1] == expected5[1])
-                || (actual5[0] == expected5[1] && actual5[1] == expected5[0]))
+                        || (actual5[0] == expected5[1] && actual5[1] == expected5[0]))
                 && nums5[actual5[0]] + nums5[actual5[1]] == target5
                 && actual5[0] != actual5[1];
         total++;
-        if (pass5) passed++;
+        if (pass5)
+            passed++;
         System.out.println("=== CASE 5 ===");
         System.out.println("Input:");
         System.out.println("  nums=" + Arrays.toString(nums5));
@@ -182,11 +187,12 @@ public class TwoSum {
         int[] expected6 = { 1, 3 };
         boolean pass6 = actual6.length == 2
                 && ((actual6[0] == expected6[0] && actual6[1] == expected6[1])
-                || (actual6[0] == expected6[1] && actual6[1] == expected6[0]))
+                        || (actual6[0] == expected6[1] && actual6[1] == expected6[0]))
                 && nums6[actual6[0]] + nums6[actual6[1]] == target6
                 && actual6[0] != actual6[1];
         total++;
-        if (pass6) passed++;
+        if (pass6)
+            passed++;
         System.out.println("=== CASE 6 ===");
         System.out.println("Input:");
         System.out.println("  nums=" + Arrays.toString(nums6));
@@ -204,11 +210,12 @@ public class TwoSum {
         int[] expected7 = { 2, 4 };
         boolean pass7 = actual7.length == 2
                 && ((actual7[0] == expected7[0] && actual7[1] == expected7[1])
-                || (actual7[0] == expected7[1] && actual7[1] == expected7[0]))
+                        || (actual7[0] == expected7[1] && actual7[1] == expected7[0]))
                 && nums7[actual7[0]] + nums7[actual7[1]] == target7
                 && actual7[0] != actual7[1];
         total++;
-        if (pass7) passed++;
+        if (pass7)
+            passed++;
         System.out.println("=== CASE 7 ===");
         System.out.println("Input:");
         System.out.println("  nums=" + Arrays.toString(nums7));
@@ -226,11 +233,12 @@ public class TwoSum {
         int[] expected8 = { 0, 1 };
         boolean pass8 = actual8.length == 2
                 && ((actual8[0] == expected8[0] && actual8[1] == expected8[1])
-                || (actual8[0] == expected8[1] && actual8[1] == expected8[0]))
+                        || (actual8[0] == expected8[1] && actual8[1] == expected8[0]))
                 && nums8[actual8[0]] + nums8[actual8[1]] == target8
                 && actual8[0] != actual8[1];
         total++;
-        if (pass8) passed++;
+        if (pass8)
+            passed++;
         System.out.println("=== CASE 8 ===");
         System.out.println("Input:");
         System.out.println("  nums=" + Arrays.toString(nums8));
@@ -249,15 +257,14 @@ public class TwoSum {
     class Solution {
         public int[] twoSum(int[] nums, int target) {
             Map<Integer, Integer> map = new HashMap<>();
-            int n = nums.length;
-            for (int i = 0; i < n; i++) {
+            for (int i = 0; i < nums.length; i++) {
                 int num = nums[i];
-                map.putIfAbsent(num, i);
-                if (map.containsKey(target - num) && map.get(target - num) != i) {
+                if (map.containsKey(target - num)) {
                     return new int[] { map.get(target - num), i };
+                } else {
+                    map.put(num, i);
                 }
             }
-
             return new int[0];
         }
     }
